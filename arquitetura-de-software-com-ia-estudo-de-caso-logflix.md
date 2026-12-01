@@ -162,7 +162,7 @@ Hospedagem da aplicação: Railway
 Repositório e revisão: GitHub
 ~~~
 
-O banco PostgreSQL gerenciado é associado ao Neon na descrição das escolhas de infraestrutura. Railway é utilizado para hospedagem e operação da aplicação. Os detalhes exatos de rede e implantação não estão disponíveis apenas pela legenda.
+O palestrante relata ter utilizado Neon anteriormente, mas migrou o PostgreSQL para o próprio Railway devido a limitações encontradas. Better Auth permaneceu no projeto após a migração. A camada de proxy do TMDB é descrita como um componente sob seu controle, mas fora da infraestrutura principal. O desenho acima representa relações lógicas; os detalhes exatos de rede e implantação não estão disponíveis apenas pela legenda.
 
 A arquitetura mostra que uma aplicação relativamente simples pode possuir integrações relevantes sem necessariamente ser dividida em diversos serviços independentes.
 
@@ -174,7 +174,7 @@ A arquitetura mostra que uma aplicação relativamente simples pode possuir inte
 | PostgreSQL | Persistência dos dados |
 | Drizzle | Acesso ao banco, esquema e migrações |
 | Railway | Hospedagem e configuração de infraestrutura |
-| Neon | PostgreSQL gerenciado |
+| Neon | Hospedagem anterior do PostgreSQL, posteriormente substituída |
 | Better Auth | Autenticação |
 | Sentry | Erros, rastreamento e diagnóstico |
 | Resend | Envio de e-mails |
@@ -210,7 +210,7 @@ A decisão precisa responder aos requisitos atuais e possuir critérios de reava
 
 ## 7. Infraestrutura, custo e vendor lock-in
 
-O engenheiro relata experiências com Render, Supabase e alternativas de hospedagem, chegando à combinação utilizada no projeto por motivos de simplicidade, custo e portabilidade.
+O engenheiro relata experiências com Render, Supabase, Neon e alternativas de hospedagem, chegando ao Railway com PostgreSQL por motivos de simplicidade, custo e portabilidade.
 
 Um conceito central é o **vendor lock-in**, ou dependência de um fornecedor.
 
